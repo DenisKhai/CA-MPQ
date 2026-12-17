@@ -1,0 +1,46 @@
+{
+  "documents": [
+    {
+      "dataset": "pg19",
+      "id": "train/10.txt",
+      "sha256": "46eb8ccfa372f811e370fd684c3cca350cebff9cbe0b5bd3fa6367b869759a2d",
+      "raw_sha256": "abd4550f2944901996a464fbe12b10e8ce32957af98e8c919fd029f14d2b3250"
+    },
+    {
+      "dataset": "pg19",
+      "id": "validation/1022.txt",
+      "sha256": "825af16972d2a2374887eb8dd2943fde2bde2cd99c3fe65520c637c090ed591f",
+      "raw_sha256": "008528d5f55bce57538fa475e8cbe504d48424f1b4a702c6d7de5e5935e6cc5b"
+    },
+    {
+      "dataset": "pg19",
+      "id": "test/10146.txt",
+      "sha256": "5d3822a84681d2d9a243a4215e15346a84d0df49defe3e53539653ffd8707a9d",
+      "raw_sha256": "f8dd4334fd8d422cd2f9153ffbff9b097611569592d7ca09fc6fe7881336d331"
+    },
+    {
+      "dataset": "wikitext2",
+      "id": "article:0:= Valkyria Chronicles III =",
+      "sha256": "ac9b6cfe9f5a33b7ca85802b1f839890aa147dcc7b586e37f7ac32179491a911",
+      "raw_sha256": null
+    },
+    {
+      "dataset": "wikitext2",
+      "id": "article:0:= Homarus gammarus =",
+      "sha256": "cf5c1ba4c4d1bc8df160871919e9cee50f581db46c285255bddeacfb194018a6",
+      "raw_sha256": null
+    },
+    {
+      "dataset": "wikitext2",
+      "id": "article:0:= Robert Boulter =",
+      "sha256": "e796918c6b1e8c0f44ee6bd92fb7d1564f02e6c222f7a282eba1e3390e1fa261",
+      "raw_sha256": null
+    },
+    {
+      "dataset": "wikitext2",
+      "id": "article:1:= Du Fu =",
+      "sha256": "7d8c8944beea5ac0d52a45264f924c3b5db9088e60a7f79fd8f2e81f3f9f816f",
+      "raw_sha256": null
+    }
+  ]
+}

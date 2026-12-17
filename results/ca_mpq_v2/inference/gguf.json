@@ -1,0 +1,544 @@
+{
+  "engine": "llama.cpp CUDA",
+  "commit": "17cc84664dc95481dbd1dd3bf207a67a81261269",
+  "libraries": {
+    "build-cuda/bin/libggml-base.so.1.2.0": "704883717bddc2649fd15bf58fc7b9e7f51a01f7642b58ea6b1d78b7674d6492",
+    "build-cuda/bin/libggml-cpu.so.1.2.0": "f4df20afa7f449f336d5fac8268df5679784eb31e79d25a2c8b7bf0868e8850b",
+    "build-cuda/bin/libggml-cuda.so.1.2.0": "c88134a1566ccac2bba08651c78d0fa30193b10275f526dd01c92ac545d62ed8",
+    "build-cuda/bin/libggml.so.1.2.0": "b2c7fc23d10900d9c8e9b47e15e5ca0feb953fccc7417fdcb7e18e0c979ae4f6",
+    "build-cuda/bin/libllama.so.1.1.1": "7c83cbf6fa952065fe47bf49fff4117ab26605d6cb3650e0ebe90559098f012d"
+  },
+  "freeze_sha256": "0bbcb8d6179d8cac2167a9bd5ee48bc1e88ca820d3a52eab25b6804b06b114f3",
+  "protocol": {
+    "dataset": "pg19",
+    "split": "validation",
+    "warmup_rows": [
+      7,
+      8
+    ],
+    "measured_rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "prompt_tokens": 512,
+    "decode_tokens": 64,
+    "batch_size": 1,
+    "tokenization": "Frozen HF input IDs, no BOS added",
+    "validation_tensor_sha256": "2e417e48bc21cc6cacf7b5536cbcb7a8bb9089af2a4ef9de3e527dac0d0efe7a",
+    "prompt_ids_sha256": "e1e4a9b09539e5e662a2996c5af2be154a9052ed061beac00f6cc98806b4de4b",
+    "clock": "steady_clock wall time, llama_synchronize before and after each phase",
+    "prefill": "Prefill pre-tokenized IDs + first token, no load or KV reset",
+    "decode": "64 further steps, greedy CPU argmax over native output logits, ignore EOS",
+    "cache": "F16 KV, reset and cleared for every independent request",
+    "flash_attention": true,
+    "cpu_threads": 4,
+    "aggregation": "Median across seven prompts per GPU and model"
+  },
+  "runner_sha256": "4e1ef286b6c28bda282d0d7c0c967f70cbf418f3aa9545be9e3e1cb048641ef9",
+  "worker_cpp_sha256": "7609decc2bd56429e7014112b9a8f0c0cb9a57ba03b3f19c0600ae94d65cbf22",
+  "rows": [
+    {
+      "gpu": 0,
+      "device": {
+        "index": "0",
+        "name": "NVIDIA A100 80GB PCIe",
+        "uuid": "GPU-9bccb9bf-85e2-69ba-37ed-39f63b2a581c",
+        "driver_version": "580.82.07",
+        "pci.bus_id": "00000000:04:00.0",
+        "memory.free": "81153",
+        "utilization.gpu": "0"
+      },
+      "method": "FP16",
+      "budget_ratio": null,
+      "model_path": "/dev/shm/ca-mpq-v2/llama_shared/fp16.gguf",
+      "model_sha256": "9fe495a212f59a8a38c09555dd7da36052fc47fbc561175f9d8e1f7454ed04c5",
+      "offloaded_layers": 33,
+      "device_id": "0000:04:00.0",
+      "prefill_ms": [
+        49.458288,
+        49.26972,
+        49.566678,
+        49.663167,
+        49.258069,
+        49.619825,
+        49.424719
+      ],
+      "decode_ms": [
+        635.890458,
+        635.831271,
+        635.935637,
+        636.19001,
+        635.86958,
+        635.919599,
+        635.964806
+      ],
+      "warmup": [
+        {
+          "row": 7,
+          "prefill_ms": 191.661802,
+          "decode_ms": 647.220652,
+          "generated_ids_sha256": "d3ae0759a6a151a09fc4c57a6e46eb850d8710ac61b3b0555b0e3c5edcb975d1"
+        },
+        {
+          "row": 8,
+          "prefill_ms": 50.531525,
+          "decode_ms": 636.915906,
+          "generated_ids_sha256": "9c7736e48ca57f23692848f778a60948a6675aa8be9c0875f22d948d7c6d07d9"
+        }
+      ],
+      "generated_ids_sha256": [
+        "a00f376abb68917449c40ec945f715c3f355b58461f778629ee8c01a133204cd",
+        "1ccc38f4781f12450be383c592237f4aa8291f29f787865f9f5b66f55098231b",
+        "a6a431a9190d105c024fa43becfaa82bb941acac1ae7630571b75bfd74aac113",
+        "fff487e03b4f8a8046683ed714b035dc246c4f13d448b9ea2ae7d1bdc30c7f9b",
+        "b840736ea38a3d748f5a2b4517d4abeb69d4df060beb5c669d467548ae6eb2c3",
+        "c802b97273c923cab1c128b099d68abe2ef79731f91e78b49ad7a0dea13102b6",
+        "118913fcb4219d920a8e52a8e764cbbf6d79c1f54528e68f99b71a5f65d3b6a3"
+      ],
+      "median_prefill_ms": 49.458288,
+      "median_decode_ms": 635.919599,
+      "median_tokens_per_second": 100.641653599986
+    },
+    {
+      "gpu": 0,
+      "device": {
+        "index": "0",
+        "name": "NVIDIA A100 80GB PCIe",
+        "uuid": "GPU-9bccb9bf-85e2-69ba-37ed-39f63b2a581c",
+        "driver_version": "580.82.07",
+        "pci.bus_id": "00000000:04:00.0",
+        "memory.free": "81153",
+        "utilization.gpu": "99"
+      },
+      "method": "GGUF_Automatic",
+      "budget_ratio": 1.0,
+      "model_path": "/dev/shm/ca-mpq-v2-automatic/pg19/automatic_1.00.gguf",
+      "model_sha256": "06f8dd74ac894602339fa7171f62a3a772763c6acba2f0aea6fa7276f706b4f3",
+      "offloaded_layers": 33,
+      "device_id": "0000:04:00.0",
+      "prefill_ms": [
+        100.093725,
+        100.519679,
+        99.448166,
+        99.991243,
+        100.305891,
+        99.912255,
+        100.277397
+      ],
+      "decode_ms": [
+        338.178753,
+        336.848388,
+        335.229249,
+        336.296278,
+        336.85339,
+        335.614871,
+        336.479206
+      ],
+      "warmup": [
+        {
+          "row": 7,
+          "prefill_ms": 187.79875,
+          "decode_ms": 346.200064,
+          "generated_ids_sha256": "a99e151490f9207fc3e590cedee80640865ff9cd6ba0302e623cb202c5368a97"
+        },
+        {
+          "row": 8,
+          "prefill_ms": 99.544076,
+          "decode_ms": 335.941108,
+          "generated_ids_sha256": "f5f3d2131989dc5aedd8919d0fb149276ee06303a479c164faabd2bc10b45f03"
+        }
+      ],
+      "generated_ids_sha256": [
+        "85f3e2710ffa3ce55ae933dd293254b3edde8aaa951ee7b83531014aac514978",
+        "f94314c327ddb7a8a12133401c84ee98074cab3fa4c9ccd146d9db39a3d42d65",
+        "a6a431a9190d105c024fa43becfaa82bb941acac1ae7630571b75bfd74aac113",
+        "5aed3609a31a18d7a3294ec20ec4a3167f413b92431561c4050fd296323f397a",
+        "a5ccd8b50438c88dcd17c13bf95500f32a8e03e89502c8eb6968a322be410927",
+        "6627624b591f1f3c6b8c756298aeb0b6ffcb6b9048215d6082f8fb35b002e50d",
+        "1f98a132b722128363a2a2a63023ae034ded71c25e1a09dea19d408df1726c2a"
+      ],
+      "median_prefill_ms": 100.093725,
+      "median_decode_ms": 336.479206,
+      "median_tokens_per_second": 190.20491863619057
+    },
+    {
+      "gpu": 0,
+      "device": {
+        "index": "0",
+        "name": "NVIDIA A100 80GB PCIe",
+        "uuid": "GPU-9bccb9bf-85e2-69ba-37ed-39f63b2a581c",
+        "driver_version": "580.82.07",
+        "pci.bus_id": "00000000:04:00.0",
+        "memory.free": "81153",
+        "utilization.gpu": "96"
+      },
+      "method": "GGUF_Automatic",
+      "budget_ratio": 0.95,
+      "model_path": "/dev/shm/ca-mpq-v2-automatic/pg19/automatic_0.95.gguf",
+      "model_sha256": "4bba1b0bd8caf653fa9f9b23b81a010826d20615e6f1e32f56533118caa68d19",
+      "offloaded_layers": 33,
+      "device_id": "0000:04:00.0",
+      "prefill_ms": [
+        98.772156,
+        98.296883,
+        98.129783,
+        98.747756,
+        98.608458,
+        98.700558,
+        98.668006
+      ],
+      "decode_ms": [
+        324.089622,
+        322.663331,
+        323.982364,
+        324.184851,
+        324.625001,
+        323.712833,
+        324.131968
+      ],
+      "warmup": [
+        {
+          "row": 7,
+          "prefill_ms": 183.83796,
+          "decode_ms": 333.299832,
+          "generated_ids_sha256": "8375a09cfb01fb46ecfa1f21b8d33e052b49d098ade551209cd9d444cae9682d"
+        },
+        {
+          "row": 8,
+          "prefill_ms": 98.805198,
+          "decode_ms": 325.871442,
+          "generated_ids_sha256": "02450199637008d90c3b7d527c63a5b82e4ed6cc26402dacbf0cba7ada7e63a9"
+        }
+      ],
+      "generated_ids_sha256": [
+        "cf6f5fec470b3a3440cd9c3d6b6700569c1de4cb02dd70145cda389d0da81a07",
+        "714eb66617afec2c40241edf1143ef67201dda7ed3912b1de0a99e730632cb18",
+        "a6a431a9190d105c024fa43becfaa82bb941acac1ae7630571b75bfd74aac113",
+        "5aed3609a31a18d7a3294ec20ec4a3167f413b92431561c4050fd296323f397a",
+        "6db7caf769e83fd45d801242bab8401ab7675ea10c8f2d6778b80d5cd42dc5f9",
+        "c9dccbcd5f6de93ea7ba0684f60ed0c2e756a0552c271121970d72a22aeaf28b",
+        "0f11db73216e2f56e54be0e53c785218beb6c9104f2a432841b16f7bd10923d5"
+      ],
+      "median_prefill_ms": 98.668006,
+      "median_decode_ms": 324.089622,
+      "median_tokens_per_second": 197.47624007534557
+    },
+    {
+      "gpu": 0,
+      "device": {
+        "index": "0",
+        "name": "NVIDIA A100 80GB PCIe",
+        "uuid": "GPU-9bccb9bf-85e2-69ba-37ed-39f63b2a581c",
+        "driver_version": "580.82.07",
+        "pci.bus_id": "00000000:04:00.0",
+        "memory.free": "81153",
+        "utilization.gpu": "91"
+      },
+      "method": "GGUF_Automatic",
+      "budget_ratio": 0.9,
+      "model_path": "/dev/shm/ca-mpq-v2-automatic/pg19/automatic_0.90.gguf",
+      "model_sha256": "86366fb721039da2a622b9319b5c1dab395e0e79aba9fbc36682c3844a0a0a73",
+      "offloaded_layers": 33,
+      "device_id": "0000:04:00.0",
+      "prefill_ms": [
+        99.132269,
+        99.119848,
+        98.99474,
+        99.132339,
+        99.131853,
+        99.338305,
+        99.217752
+      ],
+      "decode_ms": [
+        327.408114,
+        327.576094,
+        330.34236,
+        328.488598,
+        327.943011,
+        326.797986,
+        326.759194
+      ],
+      "warmup": [
+        {
+          "row": 7,
+          "prefill_ms": 194.641079,
+          "decode_ms": 340.716917,
+          "generated_ids_sha256": "ea5a226db4574420c57cd88c30dcc596fd42c1fae9166e8ff3a0a7d16130775f"
+        },
+        {
+          "row": 8,
+          "prefill_ms": 99.085385,
+          "decode_ms": 327.820471,
+          "generated_ids_sha256": "baa293ae9a7853403446a836ef52744f51af7d112b2eecd49d41c9a7939a1f5c"
+        }
+      ],
+      "generated_ids_sha256": [
+        "25521912e0d9c3b6d3252411ab55313f370da12e7fdb011323550383426d565d",
+        "714eb66617afec2c40241edf1143ef67201dda7ed3912b1de0a99e730632cb18",
+        "a6a431a9190d105c024fa43becfaa82bb941acac1ae7630571b75bfd74aac113",
+        "5aed3609a31a18d7a3294ec20ec4a3167f413b92431561c4050fd296323f397a",
+        "109fd67d34ea3e3794d9e60fbdddd7d5ff159c7fec787c428f9df6477703f5f3",
+        "3165fbc3317c243c8fae87975d33afeb565cc5c762d935d38cebfcb9012fbf0c",
+        "7936efb7c019bbe19da37d2a83a515ad817ce710ac896810fdab2ea5a3b38efb"
+      ],
+      "median_prefill_ms": 99.132269,
+      "median_decode_ms": 327.576094,
+      "median_tokens_per_second": 195.3744524470702
+    },
+    {
+      "gpu": 1,
+      "device": {
+        "index": "1",
+        "name": "NVIDIA A100 80GB PCIe",
+        "uuid": "GPU-04b8830c-5b7f-6042-a628-c6845a7f6c17",
+        "driver_version": "580.82.07",
+        "pci.bus_id": "00000000:05:00.0",
+        "memory.free": "80968",
+        "utilization.gpu": "0"
+      },
+      "method": "GGUF_Automatic",
+      "budget_ratio": 0.9,
+      "model_path": "/dev/shm/ca-mpq-v2-automatic/pg19/automatic_0.90.gguf",
+      "model_sha256": "86366fb721039da2a622b9319b5c1dab395e0e79aba9fbc36682c3844a0a0a73",
+      "offloaded_layers": 33,
+      "device_id": "0000:05:00.0",
+      "prefill_ms": [
+        99.456963,
+        99.230528,
+        99.20426,
+        99.142064,
+        99.359809,
+        99.406249,
+        97.701805
+      ],
+      "decode_ms": [
+        326.55439,
+        326.594505,
+        326.381648,
+        326.711025,
+        326.665332,
+        324.829778,
+        322.408248
+      ],
+      "warmup": [
+        {
+          "row": 7,
+          "prefill_ms": 205.303211,
+          "decode_ms": 339.223533,
+          "generated_ids_sha256": "ea5a226db4574420c57cd88c30dcc596fd42c1fae9166e8ff3a0a7d16130775f"
+        },
+        {
+          "row": 8,
+          "prefill_ms": 99.450392,
+          "decode_ms": 326.80763,
+          "generated_ids_sha256": "baa293ae9a7853403446a836ef52744f51af7d112b2eecd49d41c9a7939a1f5c"
+        }
+      ],
+      "generated_ids_sha256": [
+        "25521912e0d9c3b6d3252411ab55313f370da12e7fdb011323550383426d565d",
+        "714eb66617afec2c40241edf1143ef67201dda7ed3912b1de0a99e730632cb18",
+        "a6a431a9190d105c024fa43becfaa82bb941acac1ae7630571b75bfd74aac113",
+        "5aed3609a31a18d7a3294ec20ec4a3167f413b92431561c4050fd296323f397a",
+        "109fd67d34ea3e3794d9e60fbdddd7d5ff159c7fec787c428f9df6477703f5f3",
+        "3165fbc3317c243c8fae87975d33afeb565cc5c762d935d38cebfcb9012fbf0c",
+        "7936efb7c019bbe19da37d2a83a515ad817ce710ac896810fdab2ea5a3b38efb"
+      ],
+      "median_prefill_ms": 99.230528,
+      "median_decode_ms": 326.55439,
+      "median_tokens_per_second": 195.98572844174595
+    },
+    {
+      "gpu": 1,
+      "device": {
+        "index": "1",
+        "name": "NVIDIA A100 80GB PCIe",
+        "uuid": "GPU-04b8830c-5b7f-6042-a628-c6845a7f6c17",
+        "driver_version": "580.82.07",
+        "pci.bus_id": "00000000:05:00.0",
+        "memory.free": "80968",
+        "utilization.gpu": "97"
+      },
+      "method": "GGUF_Automatic",
+      "budget_ratio": 0.95,
+      "model_path": "/dev/shm/ca-mpq-v2-automatic/pg19/automatic_0.95.gguf",
+      "model_sha256": "4bba1b0bd8caf653fa9f9b23b81a010826d20615e6f1e32f56533118caa68d19",
+      "offloaded_layers": 33,
+      "device_id": "0000:05:00.0",
+      "prefill_ms": [
+        98.039983,
+        97.819025,
+        97.78139,
+        98.402807,
+        98.078693,
+        98.168889,
+        97.961345
+      ],
+      "decode_ms": [
+        322.368168,
+        322.409515,
+        322.094788,
+        322.787116,
+        322.300912,
+        322.4182,
+        321.716524
+      ],
+      "warmup": [
+        {
+          "row": 7,
+          "prefill_ms": 185.974587,
+          "decode_ms": 332.397126,
+          "generated_ids_sha256": "8375a09cfb01fb46ecfa1f21b8d33e052b49d098ade551209cd9d444cae9682d"
+        },
+        {
+          "row": 8,
+          "prefill_ms": 97.982188,
+          "decode_ms": 322.405759,
+          "generated_ids_sha256": "02450199637008d90c3b7d527c63a5b82e4ed6cc26402dacbf0cba7ada7e63a9"
+        }
+      ],
+      "generated_ids_sha256": [
+        "cf6f5fec470b3a3440cd9c3d6b6700569c1de4cb02dd70145cda389d0da81a07",
+        "714eb66617afec2c40241edf1143ef67201dda7ed3912b1de0a99e730632cb18",
+        "a6a431a9190d105c024fa43becfaa82bb941acac1ae7630571b75bfd74aac113",
+        "5aed3609a31a18d7a3294ec20ec4a3167f413b92431561c4050fd296323f397a",
+        "6db7caf769e83fd45d801242bab8401ab7675ea10c8f2d6778b80d5cd42dc5f9",
+        "c9dccbcd5f6de93ea7ba0684f60ed0c2e756a0552c271121970d72a22aeaf28b",
+        "0f11db73216e2f56e54be0e53c785218beb6c9104f2a432841b16f7bd10923d5"
+      ],
+      "median_prefill_ms": 98.039983,
+      "median_decode_ms": 322.368168,
+      "median_tokens_per_second": 198.53076808749924
+    },
+    {
+      "gpu": 1,
+      "device": {
+        "index": "1",
+        "name": "NVIDIA A100 80GB PCIe",
+        "uuid": "GPU-04b8830c-5b7f-6042-a628-c6845a7f6c17",
+        "driver_version": "580.82.07",
+        "pci.bus_id": "00000000:05:00.0",
+        "memory.free": "80968",
+        "utilization.gpu": "97"
+      },
+      "method": "GGUF_Automatic",
+      "budget_ratio": 1.0,
+      "model_path": "/dev/shm/ca-mpq-v2-automatic/pg19/automatic_1.00.gguf",
+      "model_sha256": "06f8dd74ac894602339fa7171f62a3a772763c6acba2f0aea6fa7276f706b4f3",
+      "offloaded_layers": 33,
+      "device_id": "0000:05:00.0",
+      "prefill_ms": [
+        99.593044,
+        99.698282,
+        99.834359,
+        99.682401,
+        99.923924,
+        99.651426,
+        99.515555
+      ],
+      "decode_ms": [
+        334.589862,
+        334.693996,
+        334.634818,
+        334.681154,
+        334.570561,
+        334.530479,
+        334.58236
+      ],
+      "warmup": [
+        {
+          "row": 7,
+          "prefill_ms": 187.505967,
+          "decode_ms": 346.357874,
+          "generated_ids_sha256": "a99e151490f9207fc3e590cedee80640865ff9cd6ba0302e623cb202c5368a97"
+        },
+        {
+          "row": 8,
+          "prefill_ms": 99.643207,
+          "decode_ms": 334.746129,
+          "generated_ids_sha256": "f5f3d2131989dc5aedd8919d0fb149276ee06303a479c164faabd2bc10b45f03"
+        }
+      ],
+      "generated_ids_sha256": [
+        "85f3e2710ffa3ce55ae933dd293254b3edde8aaa951ee7b83531014aac514978",
+        "f94314c327ddb7a8a12133401c84ee98074cab3fa4c9ccd146d9db39a3d42d65",
+        "a6a431a9190d105c024fa43becfaa82bb941acac1ae7630571b75bfd74aac113",
+        "5aed3609a31a18d7a3294ec20ec4a3167f413b92431561c4050fd296323f397a",
+        "a5ccd8b50438c88dcd17c13bf95500f32a8e03e89502c8eb6968a322be410927",
+        "6627624b591f1f3c6b8c756298aeb0b6ffcb6b9048215d6082f8fb35b002e50d",
+        "1f98a132b722128363a2a2a63023ae034ded71c25e1a09dea19d408df1726c2a"
+      ],
+      "median_prefill_ms": 99.682401,
+      "median_decode_ms": 334.589862,
+      "median_tokens_per_second": 191.2789575196394
+    },
+    {
+      "gpu": 1,
+      "device": {
+        "index": "1",
+        "name": "NVIDIA A100 80GB PCIe",
+        "uuid": "GPU-04b8830c-5b7f-6042-a628-c6845a7f6c17",
+        "driver_version": "580.82.07",
+        "pci.bus_id": "00000000:05:00.0",
+        "memory.free": "80968",
+        "utilization.gpu": "86"
+      },
+      "method": "FP16",
+      "budget_ratio": null,
+      "model_path": "/dev/shm/ca-mpq-v2/llama_shared/fp16.gguf",
+      "model_sha256": "9fe495a212f59a8a38c09555dd7da36052fc47fbc561175f9d8e1f7454ed04c5",
+      "offloaded_layers": 33,
+      "device_id": "0000:05:00.0",
+      "prefill_ms": [
+        49.840346,
+        49.789795,
+        49.816612,
+        49.580567,
+        50.045221,
+        49.830585,
+        49.978615
+      ],
+      "decode_ms": [
+        635.970514,
+        636.101556,
+        636.08303,
+        636.1337,
+        635.759112,
+        636.187783,
+        636.397755
+      ],
+      "warmup": [
+        {
+          "row": 7,
+          "prefill_ms": 162.734766,
+          "decode_ms": 643.329433,
+          "generated_ids_sha256": "d3ae0759a6a151a09fc4c57a6e46eb850d8710ac61b3b0555b0e3c5edcb975d1"
+        },
+        {
+          "row": 8,
+          "prefill_ms": 49.515079,
+          "decode_ms": 636.26114,
+          "generated_ids_sha256": "9c7736e48ca57f23692848f778a60948a6675aa8be9c0875f22d948d7c6d07d9"
+        }
+      ],
+      "generated_ids_sha256": [
+        "a00f376abb68917449c40ec945f715c3f355b58461f778629ee8c01a133204cd",
+        "1ccc38f4781f12450be383c592237f4aa8291f29f787865f9f5b66f55098231b",
+        "a6a431a9190d105c024fa43becfaa82bb941acac1ae7630571b75bfd74aac113",
+        "fff487e03b4f8a8046683ed714b035dc246c4f13d448b9ea2ae7d1bdc30c7f9b",
+        "b840736ea38a3d748f5a2b4517d4abeb69d4df060beb5c669d467548ae6eb2c3",
+        "c802b97273c923cab1c128b099d68abe2ef79731f91e78b49ad7a0dea13102b6",
+        "118913fcb4219d920a8e52a8e764cbbf6d79c1f54528e68f99b71a5f65d3b6a3"
+      ],
+      "median_prefill_ms": 49.830585,
+      "median_decode_ms": 636.101556,
+      "median_tokens_per_second": 100.61286503125612
+    }
+  ],
+  "worker_sha256": "ae33ba568b07ea46f03aafc1256b06530b38fe80c866c6ae27c8654ec67e10ca",
+  "status": "completed"
+}

@@ -1,0 +1,49 @@
+{
+  "seed": 42,
+  "threads": 4,
+  "batch_size": 1,
+  "group_size": 128,
+  "max_cache_gb": 40,
+  "keep_logits": false,
+  "export_model": false,
+  "quality_tolerance_nll": 0.1,
+  "model": {
+    "kind": "hf",
+    "name": "models/llama2-7b",
+    "revision": "01c7f73d771dfac7d292323805ebc428287df4f9",
+    "local_files_only": true,
+    "device": "cuda:1",
+    "dtype": "float16",
+    "attn_implementation": "sdpa"
+  },
+  "dataset": {
+    "name": "pg19",
+    "seq_len": 128,
+    "prepared_dir": "data/llama2_pg19_pilot",
+    "samples": {
+      "calibration": 4,
+      "validation": 4,
+      "test": 16
+    }
+  },
+  "pair_validation": {
+    "max_matrices": 6,
+    "trials": 3
+  },
+  "search": {
+    "methods": [
+      "additive",
+      "direct_vector",
+      "proposed"
+    ],
+    "budget_ratios": [
+      1.0
+    ],
+    "top_k": 5,
+    "max_iterations": 2,
+    "min_improvement": 1e-05,
+    "bulk_scoring": true,
+    "max_matrices": 14
+  },
+  "logits_root": "/dev/shm/ca-mpq-llama2-pg19-pilot/logits"
+}

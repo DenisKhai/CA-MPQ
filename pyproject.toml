@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaptive-quant"
+version = "0.1.0"
+description = "CA-MPQ+ mixed-precision weight quantization for Llama 2"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2,<3",
+    "numpy>=1.24,<3",
+    "scipy>=1.10,<2",
+    "transformers>=4.45,<5",
+    "datasets>=3,<6",
+    "huggingface-hub>=0.23,<1",
+    "safetensors>=0.4",
+    "sentencepiece>=0.2",
+    "protobuf>=4",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=9", "pyyaml>=5.1"]
+benchmark = ["triton>=3,<4", "pyyaml>=5.1", "tqdm>=4.27"]
+
+[project.scripts]
+adaptive-quant = "adaptive_quant.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["adaptive_quant*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110

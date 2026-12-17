@@ -1,0 +1,9 @@
+[submodule "vendor/gptq"]
+	path = vendor/gptq
+	url = https://github.com/IST-DASLab/gptq.git
+[submodule "vendor/awq_official"]
+	path = vendor/awq_official
+	url = https://github.com/mit-han-lab/llm-awq.git
+[submodule "vendor/llama.cpp"]
+	path = vendor/llama.cpp
+	url = https://github.com/ggml-org/llama.cpp.git
